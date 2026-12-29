@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Storefront</title>
+  <script src="https://tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 text-gray-900 font-sans">
+  <header class="bg-emerald-700 text-white py-10 px-4 text-center shadow">
+    <h1 id="biz-name" class="text-3xl font-bold">Loading...</h1>
+    <p id="biz-tagline" class="mt-2 text-emerald-100"></p>
+  </header>
+  <main class="max-w-3xl mx-auto p-5">
+    <h2 class="text-xl font-semibold mb-4">Menu & Price List</h2>
+    <div id="items-grid" class="grid gap-4 sm:grid-cols-2"></div>
+  </main>
+  <script>
+    async function loadSite() {
+      const res = await fetch('./content.json?t=' + Date.now());
+      const data = await res.json();
+      document.title = data.businessName;
+      document.getElementById('biz-name').textContent = data.businessName;
+      document.getElementById('biz-tagline').textContent = data.tagline;
+      const grid = document.getElementById('items-grid');
+      grid.innerHTML = data.items.map(item => `
+        <div class="bg-white rounded-xl shadow overflow-hidden border">
+          <img src="${item.image}" alt="${item.name}" class="w-full h-44 object-cover" />
+          <div class="p-4 flex justify-between items-center">
+            <div>
+              <h3 class="font-bold text-lg">${item.name}</h3>
+              <p class="text-emerald-700 font-semibold">${item.price}</p>
+            </div>
+            <a href="https://wa.me{data.whatsappNumber}?text=Hi%20I%20want%20to%20order%20${encodeURIComponent(item.name)}"
+               class="bg-emerald-600 text-white px-4 py-2 rounded-lg text-sm font-medium">Order</a>
+          </div>
+        </div>
+      `).join('');
+    }
+    loadSite();
+  </script>
+</body>
+</html>
