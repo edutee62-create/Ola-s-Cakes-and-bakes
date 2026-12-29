@@ -1,0 +1,9 @@
+{
+  "businessName": "Lekki Fresh Grill & Chops",
+  "tagline": "Hot Shawarma, Grills & Small Chops Delivered Fast in Lekki",
+  "whatsappNumber": "2348000000000",
+  "items": [
+    { "name": "Jumbo Chicken Shawarma", "price": "₦4,500", "image": "https://unsplash.com" },
+    { "name": "Small Chops Party Box", "price": "₦18,000", "image": "https://unsplash.com" }
+  ]
+}
